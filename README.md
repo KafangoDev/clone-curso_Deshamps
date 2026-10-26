@@ -1,2 +1,2 @@
-# clone-curso_Deshamps
-implementação curso do Felipe Deschamps, utilizando agentes de IA
+# Curso Filipe Deshamps
+*Implementação curso do Felipe Deschamps, utilizando agentes de IA*
