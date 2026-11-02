@@ -1,0 +1,17 @@
+.lista {
+  font-family: Arial, sans-serif;
+  font-size: 3rem;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 2rem;
+  text-align: center;
+  list-style: none;
+}
+
+.lista li {
+  margin: 1.5rem 0;
+}
+
+.lista a {
+  color: inherit;
+}
