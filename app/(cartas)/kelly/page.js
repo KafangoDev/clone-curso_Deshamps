@@ -1,3 +1,5 @@
+import Image from "next/image";
+import fundo from "../../../assets/kelly-fundo.jpg";
 import styles from "../cartas.module.css";
 
 export const metadata = { title: "Carta para Kelly" };
@@ -5,6 +7,10 @@ export const metadata = { title: "Carta para Kelly" };
 export default function Kelly() {
   return (
     <>
+      <div className={styles.fundo}>
+        <Image src={fundo} alt="" fill priority placeholder="blur" sizes="100vw" />
+      </div>
+
       <p>Minha querida esposa Kelly,</p>
 
       <p>São cinco meses longe de você, e a cada dia percebo o quanto você é forte e o quanto sou abençoado por ter você ao meu lado.</p>

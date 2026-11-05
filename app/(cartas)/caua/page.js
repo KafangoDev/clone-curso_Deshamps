@@ -1,3 +1,5 @@
+import Image from "next/image";
+import fundo from "../../../assets/caua-fundo.jpg";
 import styles from "../cartas.module.css";
 
 export const metadata = { title: "Carta para Cauã" };
@@ -5,6 +7,22 @@ export const metadata = { title: "Carta para Cauã" };
 export default function Caua() {
   return (
     <>
+      {/* inicioBaixo: a carta começa mais abaixo, para caber os quatro rostos.
+          fotoInteira: em telas largas mostra a foto inteira, sem cortar cabeças */}
+      <div className={`${styles.fundo} ${styles.inicioBaixo} ${styles.fotoInteira}`}>
+        <Image src={fundo} alt="" fill sizes="100vw" className={styles.desfoque} />
+        <Image
+          src={fundo}
+          alt=""
+          fill
+          priority
+          placeholder="blur"
+          sizes="100vw"
+          className={styles.principal}
+          style={{ objectPosition: "70% 49%" }}
+        />
+      </div>
+
       <p>Cauã,</p>
 
       <p>Faz cinco meses que estou aqui na Inglaterra, e a saudade aperta todos os dias. Mas, junto com ela, vem um orgulho enorme de você.</p>

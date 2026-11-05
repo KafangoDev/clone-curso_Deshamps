@@ -1,17 +1,231 @@
-.lista {
-  font-family: Arial, sans-serif;
-  font-size: 3rem;
-  text-transform: uppercase;
+.pagina {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem 2rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #fff;
+}
+
+/* ---------- Fundo ---------- */
+
+.fundo {
+  object-fit: cover;
+  filter: blur(28px) saturate(1.1);
+  transform: scale(1.15); /* esconde as bordas claras do desfoque */
+  z-index: -2;
+}
+
+.veu {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(10, 10, 15, 0.55);
+}
+
+/* ---------- Foto recortada ---------- */
+
+.moldura {
+  position: relative;
   margin: 0;
-  padding: 2rem;
+  /* 16:9, limitada pela largura da tela e pela altura, para o texto caber embaixo */
+  width: min(1100px, 100%, calc(62dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.foto {
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+/* ---------- Texto e botões ---------- */
+
+.conteudo {
+  width: 100%;
+  max-width: 960px;
   text-align: center;
+}
+
+.titulo {
+  margin: 0 0 1.25rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
   list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
 }
 
-.lista li {
-  margin: 1.5rem 0;
+.botao {
+  display: inline-block;
+  min-width: 10rem;
+  padding: 0.9rem 1.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 
-.lista a {
-  color: inherit;
+.botao:hover,
+.botao:focus-visible {
+  background: #fff;
+  color: #1a1a1a;
+  transform: translateY(-3px);
+  outline: none;
+}
+
+/* ---------- Menu suspenso (só no celular) ---------- */
+
+.menu {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .pagina {
+    justify-content: flex-start;
+    padding-top: 4.5rem; /* espaço para o botão do menu */
+  }
+
+  .moldura {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+
+  .foto {
+    object-position: 66% center; /* mantém os quatro rostos no recorte vertical */
+  }
+
+  .lista {
+    display: none;
+  }
+
+  .menu {
+    display: block;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+  }
+
+  .menu summary {
+    list-style: none;
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+  }
+
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Ícone de três linhas que vira um "X" quando o menu abre */
+  .hamburguer,
+  .hamburguer::before,
+  .hamburguer::after {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .hamburguer {
+    position: relative;
+  }
+
+  .hamburguer::before,
+  .hamburguer::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .hamburguer::before {
+    top: -6px;
+  }
+
+  .hamburguer::after {
+    top: 6px;
+  }
+
+  .menu[open] .hamburguer {
+    background: transparent;
+  }
+
+  .menu[open] .hamburguer::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu[open] .hamburguer::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .menuLista {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 12rem;
+    margin: 0;
+    padding: 0.5rem;
+    list-style: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    background: rgba(20, 20, 25, 0.75);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  .menuLista a {
+    display: block;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+  }
+
+  .menuLista a:hover,
+  .menuLista a:focus-visible {
+    background: rgba(255, 255, 255, 0.15);
+    outline: none;
+  }
 }

@@ -32,3 +32,68 @@
 .assinatura {
   text-align: right;
 }
+
+/* ---------- Carta com foto de fundo ---------- */
+
+/* isolation cria um contexto próprio, para a foto (z-index -1) ficar
+   atrás da carta mas na frente do fundo da página */
+.carta:has(.fundo) {
+  isolation: isolate;
+  background: transparent;
+}
+
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.fundo {
+  overflow: hidden;
+}
+
+.fundo img {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* A foto aparece primeiro; a carta sobe ao rolar */
+.carta:has(.fundo) main {
+  margin-top: 55vh;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Cópia desfocada que preenche as laterais quando a foto aparece inteira */
+.desfoque {
+  display: none;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .fotoInteira .desfoque {
+    display: block;
+    filter: blur(30px) brightness(0.85);
+    transform: scale(1.1);
+  }
+
+  .fotoInteira .principal {
+    object-fit: contain !important;
+    object-position: center !important;
+    /* sobe a foto 20% (cortando o topo) e a deixa um pouco maior */
+    top: -20% !important;
+    height: 120% !important;
+  }
+}
+
+.carta:has(.inicioBaixo) main {
+  margin-top: 66vh;
+}
+
+.carta:has(.fundo) > a {
+  width: fit-content;
+  margin: 2rem auto 0;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+}
