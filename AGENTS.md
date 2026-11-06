@@ -1,0 +1,49 @@
+# AGENTS.md
+
+Orientações para agentes de IA que trabalham neste repositório.
+
+## Sobre o projeto
+
+Site pessoal com **cartas para a família**, escritas pelo Murilo durante o período em que está longe de casa. O projeto também é um exercício do curso do Filipe Deschamps sobre desenvolvimento com agentes de IA.
+
+O conteúdo é pessoal e afetivo: ao editar textos das cartas, preserve o tom e não altere o conteúdo sem pedido explícito.
+
+## Stack
+
+- **Next.js** (App Router) e **React** — versões em `package.json`
+- Estilos com **CSS Modules**
+- Imagens com `next/image` (importação estática, `placeholder="blur"`)
+- Evite adicionar dependências sem necessidade
+
+## Comandos
+
+```bash
+npm run dev     # servidor de desenvolvimento
+npm run build   # build de produção
+npm run start   # servir o build
+```
+
+## Organização
+
+- `app/page.js`: página inicial. A lista de cartas vem do array `nomes` (`{ href, nome }`).
+- `app/(cartas)/`: route group (não aparece na URL) com o layout compartilhado das cartas e uma pasta por carta (`<slug>/page.js` → `/<slug>`).
+- `assets/`: fotos. O fundo de cada carta fica em `<slug>-fundo.jpg`.
+
+## Páginas de carta
+
+Cada carta segue o mesmo padrão:
+
+- `export const metadata = { title: "Carta para <Nome>" }`
+- Foto de fundo dentro de `<div className={styles.fundo}>` com `<Image fill priority placeholder="blur" sizes="100vw" />`
+- Parágrafos `<p>` com o texto, terminando com `<p className={styles.assinatura}>`
+
+### Adicionar uma nova carta
+
+1. Coloque a foto de fundo em `assets/<slug>-fundo.jpg`.
+2. Crie `app/(cartas)/<slug>/page.js` copiando uma carta existente.
+3. Adicione `{ href: "/<slug>", nome: "<Nome>" }` ao array `nomes` em `app/page.js`.
+
+## Convenções
+
+- Idioma do código, dos comentários e das mensagens de commit: **português**.
+- Commits no estilo `feat: descrição`.
