@@ -1,60 +1,78 @@
-import Image from "next/image";
-import Link from "next/link";
-import foto from "../assets/IMG_3814.jpg";
+import { Suspense } from "react";
+import Confete from "./Confete";
 import styles from "./page.module.css";
 
-export const metadata = { title: "Lista de Nomes" };
+export const metadata = { title: "TabNews em construção" };
 
-const nomes = [
-  { href: "/kelly", nome: "Kelly" },
-  { href: "/caua", nome: "Cauã" },
-  { href: "/maria-elisa", nome: "Maria Elisa" },
-];
+// Lê a API a cada acesso, sem cache.
+export const dynamic = "force-dynamic";
+
+const URL_TABNEWS = "https://www.tabnews.com.br";
+
+// Tempo máximo de espera pela API antes de desistir e mostrar o aviso.
+const TEMPO_LIMITE_MS = 3000;
+
+// O total de conteúdos vem no cabeçalho de paginação da API pública.
+async function buscarTotalDeConteudos() {
+  try {
+    const resposta = await fetch(
+      `${URL_TABNEWS}/api/v1/contents?per_page=1&strategy=new`,
+      { cache: "no-store", signal: AbortSignal.timeout(TEMPO_LIMITE_MS) },
+    );
+    if (!resposta.ok) return null;
+    const total = Number(resposta.headers.get("x-pagination-total-rows"));
+    return Number.isFinite(total) ? total : null;
+  } catch {
+    return null;
+  }
+}
+
+// Componente assíncrono separado: o resto da página é enviado na hora
+// e o total chega via streaming quando a API responder.
+async function TotalDeConteudos() {
+  const total = await buscarTotalDeConteudos();
+
+  if (total === null) {
+    return "Não foi possível carregar o total de conteúdos agora.";
+  }
+
+  return (
+    <>
+      <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados no
+      TabNews
+    </>
+  );
+}
 
 export default function Home() {
   return (
     <main className={styles.pagina}>
-      {/* Fundo: a mesma foto, desfocada e escurecida */}
-      <Image src={foto} alt="" fill priority sizes="100vw" className={styles.fundo} />
-      <div className={styles.veu} />
-
-      {/* Celular: menu suspenso no canto superior direito */}
-      <details className={styles.menu}>
-        <summary aria-label="Abrir menu de cartas">
-          <span className={styles.hamburguer} aria-hidden="true" />
-        </summary>
-        <ul className={styles.menuLista}>
-          {nomes.map(({ href, nome }) => (
-            <li key={href}>
-              <Link href={href}>{nome}</Link>
-            </li>
-          ))}
-        </ul>
-      </details>
-
-      <figure className={styles.moldura}>
-        <Image
-          src={foto}
-          alt="Foto da família"
-          fill
-          priority
-          placeholder="blur"
-          sizes="(max-width: 640px) 100vw, 1100px"
-          className={styles.foto}
-        />
-      </figure>
+      <Confete />
 
       <section className={styles.conteudo}>
-        <h1 className={styles.titulo}>Uma carta para cada um</h1>
-        <ul className={styles.lista}>
-          {nomes.map(({ href, nome }) => (
-            <li key={href}>
-              <Link href={href} className={styles.botao}>
-                {nome}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <span className={styles.selo}>🚧 Em construção</span>
+        <h1 className={styles.titulo}>
+          Estamos neste exato momento reconstruindo a TabNews, um lugar na
+          internet para quem trabalha com tecnologia e precisa consumir
+          conteúdos com valor concreto.
+        </h1>
+
+        <p className={styles.total} aria-live="polite">
+          <Suspense
+            fallback={
+              <>
+                <strong className={styles.carregando}>…</strong> carregando
+                conteúdos publicados
+              </>
+            }
+          >
+            <TotalDeConteudos />
+          </Suspense>
+        </p>
+
+        <a href={URL_TABNEWS} className={styles.botao} target="_blank" rel="noopener noreferrer">
+          Visitar o TabNews oficial
+        </a>
       </section>
     </main>
   );

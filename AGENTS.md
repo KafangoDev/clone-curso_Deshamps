@@ -25,7 +25,7 @@ npm run start   # servir o build
 
 ## Organização
 
-- `app/page.js`: página inicial. A lista de cartas vem do array `nomes` (`{ href, nome }`).
+- `app/page.js`: página inicial "em construção" da TabNews (total de conteúdos lido da API pública a cada acesso + confete via `react-confetti` em `app/Confete.js`). As cartas não são listadas nela; acesse-as pela URL.
 - `app/(cartas)/`: route group (não aparece na URL) com o layout compartilhado das cartas e uma pasta por carta (`<slug>/page.js` → `/<slug>`).
 - `assets/`: fotos. O fundo de cada carta fica em `<slug>-fundo.jpg`.
 
@@ -41,7 +41,6 @@ Cada carta segue o mesmo padrão:
 
 1. Coloque a foto de fundo em `assets/<slug>-fundo.jpg`.
 2. Crie `app/(cartas)/<slug>/page.js` copiando uma carta existente.
-3. Adicione `{ href: "/<slug>", nome: "<Nome>" }` ao array `nomes` em `app/page.js`.
 
 ## Convenções
 
