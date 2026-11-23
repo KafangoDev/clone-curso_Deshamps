@@ -21,6 +21,8 @@ O conteúdo é pessoal e afetivo: ao editar textos das cartas, preserve o tom e 
 npm run dev     # servidor de desenvolvimento
 npm run build   # build de produção
 npm run start   # servir o build
+npm run lint    # ESLint (eslint-config-next/core-web-vitals, em eslint.config.mjs)
+npm run format  # formata com Prettier (configuração padrão, .prettierrc)
 ```
 
 ## Organização

@@ -70,7 +70,12 @@ export default function Home() {
           </Suspense>
         </p>
 
-        <a href={URL_TABNEWS} className={styles.botao} target="_blank" rel="noopener noreferrer">
+        <a
+          href={URL_TABNEWS}
+          className={styles.botao}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Visitar o TabNews oficial
         </a>
       </section>
