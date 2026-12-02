@@ -1,5 +1,5 @@
 import Image from "next/image";
-import fundo from "../../../assets/maria-elisa-fundo.jpg";
+import fundo from "./fundo.jpg";
 import styles from "../cartas.module.css";
 
 export const metadata = { title: "Cartinha para Maria Elisa" };
