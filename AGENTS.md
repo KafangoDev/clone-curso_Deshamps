@@ -27,6 +27,8 @@ npm run format  # formata com Prettier (configuração padrão, .prettierrc)
 
 O hook de pre-commit (husky, em `.husky/pre-commit`) roda o lint-staged nos arquivos em stage: `eslint --fix` e `prettier --write`, configurados na chave `lint-staged` do `package.json`. Um erro de ESLint bloqueia o commit.
 
+Nos pull requests, o workflow `.github/workflows/linting.yaml` (GitHub Actions) roda `npm run lint -- --max-warnings=0` e `npm run format:check`.
+
 ## Organização
 
 - `app/page.js`: página inicial "em construção" da TabNews (total de conteúdos lido da API pública a cada acesso + confete via `react-confetti` em `app/Confete.js`). As cartas não são listadas nela; acesse-as pela URL.
