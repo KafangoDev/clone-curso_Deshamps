@@ -1,5 +1,5 @@
 import Image from "next/image";
-import fundo from "../../../assets/kelly-fundo.jpg";
+import fundo from "./fundo.jpg";
 import styles from "../cartas.module.css";
 
 export const metadata = { title: "Carta para Kelly" };
