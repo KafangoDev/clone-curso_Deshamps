@@ -32,8 +32,7 @@ Nos pull requests, o workflow `.github/workflows/linting.yaml` (GitHub Actions) 
 ## Organização
 
 - `app/page.js`: página inicial "em construção" da TabNews (total de conteúdos lido da API pública a cada acesso + confete via `react-confetti` em `app/Confete.js`). As cartas não são listadas nela; acesse-as pela URL.
-- `app/(cartas)/`: route group (não aparece na URL) com o layout compartilhado das cartas e uma pasta por carta (`<slug>/page.js` → `/<slug>`).
-- `assets/`: fotos. O fundo de cada carta fica em `<slug>-fundo.jpg`.
+- `app/(cartas)/`: route group (não aparece na URL) com o layout compartilhado das cartas e uma pasta por carta (`<slug>/page.js` → `/<slug>`, com a foto de fundo em `<slug>/fundo.jpg`).
 
 ## Páginas de carta
 
@@ -45,7 +44,7 @@ Cada carta segue o mesmo padrão:
 
 ### Adicionar uma nova carta
 
-1. Coloque a foto de fundo em `assets/<slug>-fundo.jpg`.
+1. Crie a pasta `app/(cartas)/<slug>/` e coloque nela a foto de fundo como `fundo.jpg`.
 2. Crie `app/(cartas)/<slug>/page.js` copiando uma carta existente.
 
 ## Convenções
