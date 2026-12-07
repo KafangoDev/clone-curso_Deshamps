@@ -23,11 +23,14 @@ npm run build   # build de produção
 npm run start   # servir o build
 npm run lint    # ESLint (eslint-config-next/core-web-vitals, em eslint.config.mjs)
 npm run format  # formata com Prettier (configuração padrão, .prettierrc)
+npm test        # faz o build e roda os testes do Vitest (em testes/) contra o next start
 ```
+
+Os testes (`vitest.config.mjs`) usam `testes/servidor.js` como `globalSetup`: ele sobe o `next start` numa porta livre, passa a URL aos testes via `inject("urlDoServidor")` e desliga o servidor no fim.
 
 O hook de pre-commit (husky, em `.husky/pre-commit`) roda o lint-staged nos arquivos em stage: `eslint --fix` e `prettier --write`, configurados na chave `lint-staged` do `package.json`. Um erro de ESLint bloqueia o commit.
 
-Nos pull requests, o workflow `.github/workflows/linting.yaml` (GitHub Actions) roda `npm run lint -- --max-warnings=0` e `npm run format:check`.
+Nos pull requests, o workflow `.github/workflows/linting.yaml` (GitHub Actions) roda `npm run lint -- --max-warnings=0` e `npm run format:check`, e o `.github/workflows/testes.yaml` roda `npm test`.
 
 ## Organização
 
