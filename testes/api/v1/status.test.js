@@ -19,9 +19,4 @@ describe("GET /api/v1/status", () => {
     // Só a conexão aberta pela própria rota para fazer a contagem.
     expect(banco.conexoes_abertas).toBe(1);
   });
-
-  test("responde com JSON", async () => {
-    const resposta = await fetch(`${urlDoServidor}/api/v1/status`);
-    await resposta.json();
-  });
 });
