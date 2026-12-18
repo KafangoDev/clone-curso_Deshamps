@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createServer } from "node:net";
 import { createRequire } from "node:module";
+import database from "../infra/database.js";
 
 const require = createRequire(import.meta.url);
 const NEXT_BIN = require.resolve("next/dist/bin/next");
@@ -34,6 +35,20 @@ async function esperarServidor(url, processo) {
   throw new Error(`next start não respondeu em ${TEMPO_LIMITE_MS} ms`);
 }
 
+// O container pode já ter subido sem que o Postgres aceite conexões ainda.
+async function esperarBanco() {
+  const limite = Date.now() + TEMPO_LIMITE_MS;
+  while (Date.now() < limite) {
+    try {
+      await database.query("SELECT 1;");
+      return;
+    } catch {
+      await new Promise((resolver) => setTimeout(resolver, 200));
+    }
+  }
+  throw new Error(`o banco não respondeu em ${TEMPO_LIMITE_MS} ms`);
+}
+
 async function desligar(processo) {
   if (processo.exitCode !== null || processo.signalCode !== null) return;
   processo.kill("SIGTERM");
@@ -42,6 +57,11 @@ async function desligar(processo) {
 
 // Sobe o build de produção (gerado antes pelo `npm test`) e o desliga no fim.
 export default async function setup(project) {
+  // O `next start` só lê .env.development em modo dev: carregamos aqui as
+  // credenciais do banco local, e o processo do servidor as herda.
+  process.loadEnvFile(".env.development");
+  await esperarBanco();
+
   const porta = await portaLivre();
   const url = `http://localhost:${porta}`;
 

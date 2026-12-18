@@ -1,0 +1,23 @@
+import database from "../../../../infra/database.js";
+
+export async function GET() {
+  const atualizadoEm = new Date().toISOString();
+
+  const resultadoVersao = await database.query("SHOW server_version;");
+  const resultadoMaxConexoes = await database.query("SHOW max_connections;");
+  // current_database() funciona tanto com as credenciais locais quanto com a DATABASE_URL.
+  const resultadoConexoesAbertas = await database.query(
+    "SELECT count(*)::int AS total FROM pg_stat_activity WHERE datname = current_database();",
+  );
+
+  return Response.json({
+    atualizado_em: atualizadoEm,
+    dependencias: {
+      banco_de_dados: {
+        versao: resultadoVersao.rows[0].server_version,
+        max_conexoes: Number(resultadoMaxConexoes.rows[0].max_connections),
+        conexoes_abertas: resultadoConexoesAbertas.rows[0].total,
+      },
+    },
+  });
+}
