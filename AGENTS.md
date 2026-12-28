@@ -68,3 +68,11 @@ Cada carta segue o mesmo padrão:
 
 - Idioma do código, dos comentários e das mensagens de commit: **português**.
 - Commits no estilo `feat: descrição`.
+
+### GitHub Flow
+
+Siga o **GitHub Flow**:
+
+1. Atualize a `main` local (`git checkout main` e `git pull`) e crie a branch de trabalho a partir dessa `main` atualizada.
+2. Faça as alterações, abra um pull request para a `main` e faça o merge.
+3. Depois do merge, apague a branch local e a remota.
