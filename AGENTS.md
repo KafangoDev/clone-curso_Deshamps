@@ -21,7 +21,7 @@ O conteúdo é pessoal e afetivo: ao editar textos das cartas, preserve o tom e 
 npm run dev     # servidor de desenvolvimento
 npm run build   # build de produção
 npm run start   # servir o build
-npm run lint    # ESLint (eslint-config-next/core-web-vitals + @vitest/eslint-plugin nos testes, em eslint.config.mjs)
+npm run lint    # ESLint (js/recommended + eslint-config-next/core-web-vitals + @vitest/eslint-plugin nos testes, em eslint.config.mjs)
 npm run format  # formata com Prettier (configuração padrão, .prettierrc)
 npm test        # faz o build e roda os testes do Vitest (em testes/) contra o next start
 ```
@@ -38,7 +38,7 @@ Os testes (`vitest.config.mjs`) usam `testes/servidor.js` como `globalSetup`: el
 
 ### Regra: toda rota precisa de um teste E2E
 
-Toda rota (página ou rota de API) precisa de um teste E2E em `testes/`, espelhando o caminho da rota (ex.: `/api/v1/status` → `testes/api/v1/status.test.js`). O teste acessa o servidor de verdade via `fetch` na `urlDoServidor` e, quando a rota usa o banco, o Postgres de verdade: **não use mocks** do servidor, do `fetch` nem do banco. Ao criar ou alterar uma rota, crie ou atualize o teste junto.
+Toda rota (página ou rota de API) precisa de um teste E2E em `testes/`, espelhando o caminho da rota (ex.: `/api/v1/status` → `testes/api/v1/status.test.js`). O teste acessa o servidor de verdade via `fetch` na `urlDoServidor` e, quando a rota usa o banco, o Postgres de verdade: **não use mocks** do servidor, do `fetch` nem do banco. O ESLint bloqueia mocks nos testes (`vitest/no-restricted-vi-methods`) e o Vitest exige pelo menos um `expect` executado (`expect.requireAssertions`). Ao criar ou alterar uma rota, crie ou atualize o teste junto.
 
 O hook de pre-commit (husky, em `.husky/pre-commit`) roda o lint-staged nos arquivos em stage: `eslint --fix` e `prettier --write`, configurados na chave `lint-staged` do `package.json`. Um erro de ESLint bloqueia o commit.
 
